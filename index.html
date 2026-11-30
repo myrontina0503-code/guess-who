@@ -258,7 +258,7 @@ aside h3{font-size:13px;letter-spacing:.25em;color:var(--gold);font-weight:500;m
     <button id="cWrong" class="btn bad">答錯，換下一位<kbd>N</kbd></button>
     <button id="cNext" class="btn">下一題<kbd>→</kbd></button>
     <span class="sp"></span>
-    <button id="cReset" class="btn" style="border-color:#555;color:#aaa">全部重來</button>
+    <button id="cReset" class="btn" style="border-color:#8a7a55;color:#d8c9a3">↺ 重新開始比賽（回到第 1 題）</button>
   </div>
 </section>
 
@@ -274,7 +274,7 @@ const firebaseConfig = {
   appId: "1:510559070308:web:3abd37854594ddc71bd771"
 };
 // 可以操作主持人控制台的 Google 帳號（可放多個）
-const HOST_EMAILS = ["myrontina0503@gmail.com", "tina.yaoting@gmail.com"];
+const HOST_EMAILS = ["myrontina0503@gmail.com", "tina.yaoting@gmail.com", "perry.wang@aurigasec.com"];
 /* ========================================================= */
 
 const DEMO = !firebaseConfig.apiKey;
@@ -580,7 +580,7 @@ async function startHost(be) {
       be.setState({ turn: (snap.state.turn || 0) + 1 });
     },
     next: () => { if (!snap) return; const n = snap.state.round + 1; be.setState({ status: "idle", round: n, roundKey: "r" + n, turn: 0, result: null, openedAt: null }); },
-    reset: () => { if (confirm("確定要全部重來？題號、搶答紀錄、分數都會清空。")) be.resetAll(); },
+    reset: () => { if (confirm("確定要重新開始比賽？\n\n題號回到第 1 題，搶答紀錄、偷跑名單、分數全部清空。\n（在線的人不用重新進場）")) be.resetAll(); },
   };
   $("#cOpen").onclick = () => { ding(); act.open(); };   // 第一次點擊同時啟用音效
   $("#cRight").onclick = act.right;
